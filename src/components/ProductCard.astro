@@ -1,0 +1,56 @@
+---
+// src/components/ProductCard.astro
+interface Props {
+  title: string;
+  price: string;
+  installments?: string;
+  sizes?: string[];
+}
+
+const { title, price, installments, sizes = [] } = Astro.props;
+---
+
+<a href="/producto-detalle" class="flex flex-col group cursor-pointer">
+  <!-- Image Container (3:4 Aspect Ratio Placeholder) -->
+  <div class="aspect-[3/4] w-full bg-zinc-100 rounded-lg overflow-hidden border border-zinc-200/50 mb-4 flex items-center justify-center p-6 relative transition-all duration-300 group-hover:border-zinc-400 group-hover:shadow-sm">
+    <!-- Premium minimalist placeholder pattern -->
+    <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="flex flex-col items-center gap-3 text-zinc-400 select-none pointer-events-none z-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shirt"><path d="M20.38 3.46 16 1.7a2 2 0 0 0-1.43 0l-4 1.6a2 2 0 0 1-1.14 0l-4-1.6A2 2 0 0 0 4 1.7L-.38 3.46A2 2 0 0 0-1.5 5.3v11.7a2 2 0 0 0 1.12 1.8l4 1.6a2 2 0 0 1 1.14 0l4-1.6a2 2 0 0 0 1.43 0l4 1.6a2 2 0 0 1 1.14 0l4-1.6a2 2 0 0 0 1.12-1.8V5.3a2 2 0 0 0-1.12-1.84z"/><path d="M12 2v20"/><path d="M4 6h16"/></svg>
+      <span class="text-[10px] font-bold tracking-[0.2em] uppercase opacity-80 text-center">Imagen del Producto</span>
+    </div>
+
+    <!-- Quick add button overlay on hover -->
+    <div class="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 z-20">
+      <span class="block w-full py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold tracking-wide shadow-md transition-colors duration-200 text-center">
+        Ver Detalle
+      </span>
+    </div>
+  </div>
+
+  <!-- Product Details -->
+  <div class="flex flex-col gap-1">
+    <h3 class="font-bold text-xs sm:text-sm text-zinc-900 uppercase tracking-wide group-hover:text-zinc-600 transition-colors duration-200">
+      {title}
+    </h3>
+    <p class="font-extrabold text-base sm:text-lg text-zinc-950">
+      {price}
+    </p>
+    {installments && (
+      <p class="text-[11px] sm:text-xs text-orange-600 font-semibold">
+        {installments}
+      </p>
+    )}
+    
+    {sizes.length > 0 && (
+      <div class="flex gap-2 mt-2">
+        {sizes.map((size) => (
+          <span class="text-[10px] font-bold text-zinc-400 hover:text-zinc-900 border border-zinc-200 hover:border-zinc-400 rounded px-2 py-0.5 transition-colors duration-150">
+            {size}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

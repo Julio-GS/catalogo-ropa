@@ -1,0 +1,66 @@
+---
+// src/components/LoMasBuscado.astro
+import ProductCard from './ProductCard.astro';
+
+const products = [
+  {
+    title: "Campera de jean clásica - Negra",
+    price: "$130.000",
+    installments: "6 cuotas sin interés de $21.667",
+    sizes: ["S", "M", "L", "XL"]
+  },
+  {
+    title: "Polera esencial negra",
+    price: "$70.000",
+    installments: "6 cuotas sin interés de $11.667",
+    sizes: ["S", "M", "L"]
+  },
+  {
+    title: "Bufanda cuadrille",
+    price: "$45.000",
+    installments: "6 cuotas sin interés de $7.500",
+    sizes: []
+  },
+  {
+    title: "Bufanda reversible verde",
+    price: "$45.000",
+    installments: "6 cuotas sin interés de $7.500",
+    sizes: []
+  }
+];
+---
+
+<section id="lo-mas-buscado" class="bg-[#f5f5f7] py-20 border-y border-zinc-200/50">
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-baseline mb-12">
+      <div class="flex flex-col gap-1">
+        <span class="text-zinc-500 text-[10px] font-black uppercase tracking-[0.25em]">
+          Lo más buscado
+        </span>
+        <h2 class="text-4xl sm:text-5xl md:text-7xl font-black text-zinc-950 uppercase tracking-tight leading-none">
+          Para vos, hermano.
+        </h2>
+      </div>
+      <a 
+        href="/productos" 
+        class="group text-sm font-black text-zinc-950 hover:text-zinc-600 transition-colors duration-200 flex items-center gap-1.5 mt-6 md:mt-0 uppercase tracking-wider"
+      >
+        Ver Todo 
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right transition-transform duration-300 group-hover:translate-x-1"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {products.map((product) => (
+        <ProductCard 
+          title={product.title} 
+          price={product.price} 
+          installments={product.installments} 
+          sizes={product.sizes}
+        />
+      ))}
+    </div>
+  </div>
+</section>

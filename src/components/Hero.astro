@@ -1,0 +1,42 @@
+---
+const heroImage = "https://lh3.googleusercontent.com/aida/AP1WRLsz9VwTkMD8sK5FPXhpRGxPaRGFOaPigySZFpoetHMFF0kMqMeVdd66JETyUWEANfU7NyMWtrfB62OmSXTUnFXd8qTm1jUIYXO-PMdNfhwU_kvce-i6cybJP5PXC_MEZ6N0S3C_eOy1ZvrLLE7AmeYBoQzl5gTVrRCo4s4yT5hAnnJq5XxWH5ITDufUDKmFbckNRE8b6lQ94OhdF7741NcyTTVLghJTNVnrfb3m-rwsgZUwYfSC_3Iog0A=s1600";
+---
+
+<section class="relative h-[90vh] w-full flex items-end justify-center overflow-hidden bg-zinc-950 mt-16 pb-16 md:pb-24">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <img 
+      src={heroImage} 
+      alt="ESTUDIO Editorial Loungewear Collection" 
+      class="w-full h-full object-cover object-center opacity-85 scale-100 transition-transform duration-10000 ease-out hover:scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto text-white">
+    <span class="text-xs font-bold tracking-[0.25em] uppercase text-zinc-300 mb-4 block">
+      Colección 2026
+    </span>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] mb-6 max-w-3xl mx-auto">
+      Lo esencial para tu estilo, a un solo clic.
+    </h1>
+    <p class="text-base sm:text-lg md:text-xl font-medium text-zinc-200 opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
+      Armá tu carrito y enviá tu pedido directamente por WhatsApp.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a 
+        href="/productos" 
+        class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-zinc-950 text-sm font-bold tracking-wide transition-all duration-300 hover:bg-zinc-100 active:scale-95 shadow-lg text-center"
+      >
+        Explorar Productos
+      </a>
+      <a 
+        href="/productos" 
+        class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold tracking-wide transition-all duration-300 backdrop-blur-sm active:scale-95 text-center"
+      >
+        Ver Catálogo
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+---
+// src/components/AlternatingTiles.astro
+---
+
+<section class="w-full flex flex-col">
+  <!-- Tile 1: Light Mode -->
+  <div class="bg-white py-20 flex flex-col items-center border-b border-zinc-200/50">
+    <div class="max-w-7xl w-full px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="order-2 md:order-1 flex flex-col items-start gap-4">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400">
+          Premium Essentials
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-950 uppercase tracking-tight">
+          Nuevos Hoodies.
+        </h2>
+        <p class="text-zinc-500 text-sm sm:text-base leading-relaxed max-w-md">
+          Diseñados con algodón de 450 GSM para una durabilidad incomparable y un confort superior.
+        </p>
+        <a 
+          href="/productos" 
+          class="group text-sm font-bold text-zinc-950 hover:text-zinc-600 transition-colors duration-200 flex items-center gap-1.5 uppercase tracking-wider mt-2"
+        >
+          Comprar ahora
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right transition-transform duration-300 group-hover:translate-x-1"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+      <div class="order-1 md:order-2 rounded-xl overflow-hidden aspect-square bg-zinc-100 border border-zinc-200/60 flex items-center justify-center p-12 relative group">
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="flex flex-col items-center gap-3 text-zinc-400 select-none pointer-events-none z-10 transition-transform duration-300 group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shirt"><path d="M20.38 3.46 16 1.7a2 2 0 0 0-1.43 0l-4 1.6a2 2 0 0 1-1.14 0l-4-1.6A2 2 0 0 0 4 1.7L-.38 3.46A2 2 0 0 0-1.5 5.3v11.7a2 2 0 0 0 1.12 1.8l4 1.6a2 2 0 0 1 1.14 0l4-1.6a2 2 0 0 0 1.43 0l4 1.6a2 2 0 0 1 1.14 0l4-1.6a2 2 0 0 0 1.12-1.8V5.3a2 2 0 0 0-1.12-1.84z"/><path d="M12 2v20"/><path d="M4 6h16"/></svg>
+          <span class="text-[10px] font-black tracking-[0.25em] uppercase opacity-80 text-center">Placeholder: Hoodie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tile 2: Dark Mode -->
+  <div class="bg-zinc-950 py-20 flex flex-col items-center">
+    <div class="max-w-7xl w-full px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="rounded-xl overflow-hidden aspect-square bg-zinc-900 border border-zinc-800/80 flex items-center justify-center p-12 relative group">
+        <div class="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="flex flex-col items-center gap-3 text-zinc-500 select-none pointer-events-none z-10 transition-transform duration-300 group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-watch"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/><path d="M16.51 7.16 18.5 2h-13l1.99 5.16"/><path d="M7.49 16.84 5.5 22h13l-1.99-5.16"/></svg>
+          <span class="text-[10px] font-black tracking-[0.25em] uppercase opacity-80 text-center text-zinc-400">Placeholder: Accesorio</span>
+        </div>
+      </div>
+      <div class="flex flex-col items-start gap-4 text-white pl-0 md:pl-8">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400">
+          Accesorios
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
+          Detalles que importan.
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md">
+          Complementos diseñados para elevar tu outfit diario con materiales industriales refinados.
+        </p>
+        <a 
+          href="/productos" 
+          class="group text-sm font-bold text-white hover:text-zinc-350 transition-colors duration-200 flex items-center gap-1.5 uppercase tracking-wider mt-2"
+        >
+          Explorar Accesorios
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right transition-transform duration-300 group-hover:translate-x-1"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

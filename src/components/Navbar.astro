@@ -1,0 +1,67 @@
+---
+// src/components/Navbar.astro
+---
+
+<nav id="global-nav" class="fixed top-0 left-0 right-0 z-[100] h-16 transition-all duration-300 bg-transparent text-zinc-900">
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-2 group">
+      <span class="text-xl font-black tracking-[0.25em] uppercase transition-colors duration-300 text-zinc-950 group-hover:text-zinc-650">
+        Estudio
+      </span>
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#" class="text-sm font-semibold tracking-wide hover:text-zinc-600 transition-colors duration-200">Hombre</a>
+      <a href="#" class="text-sm font-semibold tracking-wide hover:text-zinc-600 transition-colors duration-200">Mujer</a>
+      <a href="#" class="text-sm font-semibold tracking-wide hover:text-zinc-600 transition-colors duration-200">Accesorios</a>
+      <a href="/productos" class="text-sm font-semibold tracking-wide hover:text-zinc-600 transition-colors duration-200">Colección</a>
+    </div>
+
+    <!-- Utility Icons & Actions -->
+    <div class="flex items-center gap-6">
+      <button aria-label="Buscar" class="hover:text-zinc-600 transition-colors duration-200 focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button aria-label="Carrito" class="relative hover:text-zinc-600 transition-colors duration-200 focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-zinc-950 text-white text-[9px] font-black flex items-center justify-center">0</span>
+      </button>
+      
+      <!-- Mobile menu trigger -->
+      <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden hover:text-zinc-600 transition-colors duration-200 focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 right-0 bg-white border-b border-zinc-200/80 px-6 py-8 flex flex-col gap-6 shadow-lg">
+    <a href="#" class="text-base font-bold tracking-wide text-zinc-900">Hombre</a>
+    <a href="#" class="text-base font-bold tracking-wide text-zinc-900">Mujer</a>
+    <a href="#" class="text-base font-bold tracking-wide text-zinc-900">Accesorios</a>
+    <a href="/productos" class="text-base font-bold tracking-wide text-zinc-900">Colección</a>
+  </div>
+</nav>
+
+<script>
+  // Script for scroll glassmorphism transition and mobile menu toggle
+  const nav = document.getElementById('global-nav');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav?.classList.remove('bg-transparent', 'text-zinc-900');
+      nav?.classList.add('bg-white/80', 'backdrop-blur-md', 'border-b', 'border-zinc-200/50', 'text-zinc-950', 'shadow-sm');
+    } else {
+      nav?.classList.remove('bg-white/80', 'backdrop-blur-md', 'border-b', 'border-zinc-200/50', 'text-zinc-950', 'shadow-sm');
+      nav?.classList.add('bg-transparent', 'text-zinc-900');
+    }
+  });
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>
